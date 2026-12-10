@@ -27,7 +27,7 @@ def get_fastest_lap_telemetry(session, code: str) -> pd.DataFrame:
         seconds = tel["Time"].astype(float)
     tel["TimeSeconds"] = seconds - seconds.iloc[0]  # start every lap at 0 s
     return tel
-
+# iloc stands for integer location, and is used to access a specific row or column in a DataFrame by its integer index. In this case, iloc[-1] is used to access the last row of the DataFrame, which contains the final value of the "TimeSeconds" and "Distance" columns for the fastest lap telemetry data.
 
 def print_sync_report(tel1: pd.DataFrame, tel2: pd.DataFrame, d1: str, d2: str) -> None:
     print("\n--- Synchronization report ---")

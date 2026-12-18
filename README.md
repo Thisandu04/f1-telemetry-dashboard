@@ -10,4 +10,20 @@ Python, tif1, FastAPI, MongoDB, React, Plotly, scikit-learn
 - Week 1 complete: data loading, speed trace, driver inputs and lap/sector
 comparison for any two drivers. 
 
-Next: resampling telemetry to a common distance grid and storing it in MongoDB.
+## Setup
+
+### Backend
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate        # Windows (use source .venv/bin/activate on Mac/Linux)
+pip install -r requirements.txt
+```
+
+### Database
+Create a MongoDB database (Atlas free tier or local Docker), then copy
+`backend/.env.example` to `backend/.env` and set `MONGODB_URI`.
+Verify the connection:
+```bash
+python scripts/check_db.py
+```

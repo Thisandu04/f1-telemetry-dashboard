@@ -10,6 +10,10 @@ Python, tif1, FastAPI, MongoDB, React, Plotly, scikit-learn
 - Week 1 complete: data loading, speed trace, driver inputs and lap/sector
 comparison for any two drivers. 
 
+- Week 2 complete: telemetry is resampled onto a shared distance grid and stored
+in MongoDB (sessions, laps, telemetry). Any two ingested drivers can be compared
+from the database. Next: FastAPI backend.
+
 ## Setup
 
 ### Backend
@@ -26,4 +30,13 @@ Create a MongoDB database (Atlas free tier or local Docker), then copy
 Verify the connection:
 ```bash
 python scripts/check_db.py
+```
+
+## Usage
+```bash
+# ingest a session (every driver)
+python scripts/ingest_session.py --year 2024 --race "Italian Grand Prix" --session Qualifying
+
+# compare two drivers from the database
+python scripts/compare_from_db.py --d1 LEC --d2 HAM
 ```

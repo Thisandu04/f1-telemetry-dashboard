@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pymongo.errors import PyMongoError
 
 from .api import sessions
@@ -41,6 +41,10 @@ async def database_error(request: Request, exc: PyMongoError):
 async def health(db=Depends(get_db)):
     await db.command("ping")
     return {"status": "ok"}
+
+@app.get("/", include_in_schema=False)
+async def root():
+    return RedirectResponse("/docs")
 
 
 app.include_router(sessions.router)

@@ -40,3 +40,10 @@ python scripts/ingest_session.py --year 2024 --race "Italian Grand Prix" --sessi
 # compare two drivers from the database
 python scripts/compare_from_db.py --d1 LEC --d2 HAM
 ```
+
+## Run the API
+```bash
+cd backend
+python -m uvicorn app.main:app --reload
+```
+Interactive docs: http://127.0.0.1:8000/docs

@@ -1,12 +1,14 @@
 import os
 from contextlib import asynccontextmanager
+from fastapi.middleware.gzip import GZipMiddleware
+
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 from pymongo.errors import PyMongoError
 
-from .api import sessions
+from .api import sessions, telemetry
 from .api.deps import get_db
 from .config import get_settings  # importing this also loads .env
 from .db_async import create_async_client
@@ -29,7 +31,7 @@ app.add_middleware(
     allow_methods=["GET"],
     allow_headers=["*"],
 )
-
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 @app.exception_handler(PyMongoError)
 async def database_error(request: Request, exc: PyMongoError):
@@ -48,3 +50,4 @@ async def root():
 
 
 app.include_router(sessions.router)
+app.include_router(telemetry.router)
